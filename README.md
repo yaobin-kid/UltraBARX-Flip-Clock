@@ -80,9 +80,10 @@ Requirements: JDK 17, Android SDK 35, Gradle 8.13 (wrapper included).
 Release output: `app/build/outputs/apk/release/app-release.apk`
 `applicationId` `com.flip.screensaver`, `versionName 1.0.3`, `versionCode 3`.
 
-> Signing: `app/build.gradle` currently contains the release keystore path and passwords so the
-> build is reproducible on the team machine. Move them to a private, git-ignored properties file
-> before publishing this repository publicly.
+> Signing: the release keystore is **not** part of this repository. Copy
+> `keystore.properties.example` to `keystore.properties` and fill in the local keystore path and
+> passwords; that file is git-ignored and is only read by `app/build.gradle`. Without it the release
+> build is produced unsigned.
 
 ## Configuring the clock from a browser
 

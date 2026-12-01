@@ -1,3 +1,8 @@
+# 签名相关文件不入库
+keystore.properties
+*.jks
+*.keystore
+
 # Gradle / Android build outputs
 .gradle/
 build/
