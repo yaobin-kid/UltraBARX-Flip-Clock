@@ -1,0 +1,20 @@
+// DSBridge-Android 3.0.0（https://github.com/wendux/DSBridge-Android，MIT）
+// 官方 AAR 已不可用：JCenter 停服，JitPack 的 3.0.0 构建失败（仍依赖 AGP 2.3.2 / jcenter）。
+// 这里内置官方源码，仅做编译兼容改动：
+// 1. support-v7 AlertDialog 改为平台 AlertDialog；2. 移除 @Keep；
+// 3. 移除 compileSdk 35 中已删除的 AppCache API。桥接协议与调用方式保持不变。
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'wendu.dsbridge'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 29
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HtmlFlip">
+
+        <!-- 屏保应用声明（协议 1） -->
+        <meta-data
+            android:name="ULTRABAR_APP_TYPE"
+            android:value="screensaver" />
+        <meta-data
+            android:name="com.ultrabar.screensaver.protocol"
+            android:value="1" />
+        <meta-data
+            android:name="com.ultrabar.screensaver.activity"
+            android:value=".ScreensaverActivity" />
+        <meta-data
+            android:name="com.ultrabar.screensaver.preview"
+            android:resource="@drawable/screensaver_preview" />
+
+        <activity
+            android:name=".ScreensaverActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+
+            <!-- 宿主通过该 Action 通知屏保退出 -->
+            <intent-filter>
+                <action android:name="com.ultrabar.screensaver.action.STOP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- 便于安装后直接点开调试 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Ultrabar 插件服务：注册成功后拿到 configServer.port，对外暴露上传页面 -->
+        <service
+            android:name=".PluginService"
+            android:enabled="true"
+            android:exported="true"
+            android:foregroundServiceType="dataSync"
+            android:permission="com.ultrabar.plugin.SERVER_REGISER_PERMISSION">
+            <meta-data
+                android:name="ultrabar.plugin"
+                android:value="com.flip.screensaver" />
+        </service>
+    </application>
+
+</manifest>

@@ -1,0 +1,72 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.flip.screensaver'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.flip.screensaver"
+        minSdk 29
+        targetSdk 35
+        versionCode 3
+        versionName "1.0.3"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('D:\\androidKey\\ubx_system_key.jks')
+            storePassword 'T$4vB1@kPz!8Lm#Q'
+            keyAlias 'ubx_system_key'
+            keyPassword 'Z@8nLp#4Qw!3Ks$M'
+            enableV1Signing true
+            enableV2Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        // Netty 资源文件与 AGP 打包冲突，必须排除
+        exclude 'META-INF/INDEX.LIST'
+        exclude 'META-INF/io.netty.versions.properties'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+// 每次构建前把根目录的网页文件同步到生成目录，保证网页调试与屏保内置页面一致
+def webAssetsDir = layout.buildDirectory.dir('generated/webAssets')
+def syncWebAssets = tasks.register('syncWebAssets', Copy) {
+    from rootProject.file('index.html')
+    from rootProject.file('dsbridge.js')
+    into webAssetsDir
+}
+android.sourceSets.main.assets.srcDir(webAssetsDir)
+tasks.configureEach { t ->
+    if ((t.name.startsWith('merge') && t.name.endsWith('Assets')) || t.name.startsWith('generate')
+            || t.name.startsWith('lint') || t.name.startsWith('extract')) {
+        t.dependsOn syncWebAssets
+    }
+}
+
+dependencies {
+    implementation project(':dsbridge')
+
+    // Ultrabar 插件 SDK：注册成功后可拿到 configServer.port，用于对外提供上传页面
+    implementation 'com.github.yaobin-kid:ultrabarIntegrated:1.1.0'
+    implementation 'io.netty:netty-all:4.1.94.Final'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'org.slf4j:slf4j-simple:2.0.7'
+}

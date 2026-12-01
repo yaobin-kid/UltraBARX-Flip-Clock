@@ -1,0 +1,3 @@
+rootProject.name = "HtmlFlip"
+include ':app'
+include ':dsbridge'

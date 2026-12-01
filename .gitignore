@@ -1,0 +1,22 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+*/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+*.hprof
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tool generated artifacts
+.screenshots/
+.trae-html-share-packages/
