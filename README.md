@@ -1,5 +1,9 @@
 # UltraBARX Flip Clock
 
+<p>
+  <img src="docs/screenshots/app-icon.png" width="96" alt="Flip Clock app icon">
+</p>
+
 A 1424 × 280 landscape flip clock built as an HTML page, shipped as an Android screensaver
 (屏保) for UltraBAR. The whole UI is a single `index.html` running inside a WebView — no native
 layout code — while a small Android shell handles the screensaver protocol, settings storage and

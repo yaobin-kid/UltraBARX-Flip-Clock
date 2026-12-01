@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 左翻页卡：上半 -->
+    <path
+        android:fillColor="#1B2941"
+        android:strokeColor="#2C405C"
+        android:strokeWidth="0.8"
+        android:pathData="M30.5,35h16a5.5,5.5 0 0 1 5.5,5.5V53H25V40.5A5.5,5.5 0 0 1 30.5,35z" />
+    <!-- 左翻页卡：下半 -->
+    <path
+        android:fillColor="#0E1826"
+        android:strokeColor="#2C405C"
+        android:strokeWidth="0.8"
+        android:pathData="M25,55h27v12.5a5.5,5.5 0 0 1 -5.5,5.5h-16a5.5,5.5 0 0 1 -5.5,-5.5z" />
+    <!-- 左卡中缝 -->
+    <path
+        android:fillColor="#38BDF8"
+        android:fillAlpha="0.45"
+        android:pathData="M25.5,53.4h26v1h-26z" />
+
+    <!-- 右翻页卡：上半 -->
+    <path
+        android:fillColor="#1B2941"
+        android:strokeColor="#2C405C"
+        android:strokeWidth="0.8"
+        android:pathData="M61.5,35h16a5.5,5.5 0 0 1 5.5,5.5V53H56V40.5A5.5,5.5 0 0 1 61.5,35z" />
+    <!-- 右翻页卡：下半 -->
+    <path
+        android:fillColor="#0E1826"
+        android:strokeColor="#2C405C"
+        android:strokeWidth="0.8"
+        android:pathData="M56,55h27v12.5a5.5,5.5 0 0 1 -5.5,5.5h-16a5.5,5.5 0 0 1 -5.5,-5.5z" />
+    <!-- 右卡中缝 -->
+    <path
+        android:fillColor="#38BDF8"
+        android:fillAlpha="0.45"
+        android:pathData="M56.5,53.4h26v1h-26z" />
+
+    <!-- 数字 1 -->
+    <path
+        android:strokeColor="#E4F7FF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M35,46 L38.5,42.5 L38.5,67.5" />
+
+    <!-- 数字 2 -->
+    <path
+        android:strokeColor="#E4F7FF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M61.5,45.5 C61.5,41 65,39 69,39 C73.4,39 76.8,41.4 76.8,45.5 C76.8,49.5 73,52.8 67.5,57.4 C65.2,59.4 63.6,62 62.8,66 L76.8,66" />
+</vector>
