@@ -9,11 +9,11 @@
     --stage-w: 1424px;
     --stage-h: 280px;
     --card-scale: 1;
-    --card-w: calc(184px * var(--card-scale));
-    --card-h: calc(190px * var(--card-scale));
-    --card-half: calc(95px * var(--card-scale));
+    --card-w: 184px;
+    --card-h: 190px;
+    --card-half: 95px;
     --digit-ratio: .789;
-    --digit-size: calc(190px * var(--card-scale) * var(--digit-ratio));
+    --digit-size: calc(var(--card-h) * var(--digit-ratio));
     --gap: 16px;
     --digit-weight: 700;
     --digit-glow: 10px;
@@ -583,13 +583,14 @@
     100%{ transform:rotateX(0deg); }
   }
 
-  /* 中缝 */
-  .card::after{
+  /* 中缝：画在 .unit 上而不是 .card 上。翻页时 .card 内的翻转片会被提升为
+     合成层，若中缝属于 .card 会随图层栅格化，1px 细线在翻页时会变虚变亮 */
+  .unit::before{
     content:''; position:absolute; left:0; right:0; top:50%; height:1px;
-    transform:translateY(-.5px);
+    transform:translateY(-1px);
     background:var(--seam);
     box-shadow:0 1px 0 var(--seam-hi);
-    z-index:6; pointer-events:none;
+    z-index:7; pointer-events:none;
   }
 
   /* 分隔冒号 */
@@ -1231,7 +1232,15 @@
     document.body.classList.toggle('no-colon-pulse', !settings.colonPulse);
     document.body.classList.toggle('no-dot', settings.colonStyle === 'none');
 
+    /* 卡片尺寸取整（高度取偶数），保证 1px 中缝落在整数像素上。
+       若尺寸是小数，翻页时整层被提升为合成层并重新采样，中缝会被摊薄成
+       半透明，看起来就是闪烁 */
+    var cardH = Math.round(190 * settings.cardScale / 2) * 2;
+    var cardW = Math.round(184 * settings.cardScale);
     rootStyle.setProperty('--card-scale', settings.cardScale);
+    rootStyle.setProperty('--card-h', cardH + 'px');
+    rootStyle.setProperty('--card-half', (cardH / 2) + 'px');
+    rootStyle.setProperty('--card-w', cardW + 'px');
     rootStyle.setProperty('--gap', settings.cardGap + 'px');
     rootStyle.setProperty('--digit-weight', settings.digitWeight);
     rootStyle.setProperty('--digit-glow', settings.digitGlow + 'px');
