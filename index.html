@@ -522,7 +522,9 @@
     backdrop-filter:none;
   }
 
-  /* 静止时上半数字由翻转片显示；翻页到一半时切换为静态层数字 */
+  /* 静止时上半数字由翻转片显示；翻页到一半（翻转片转为侧向不可见）时，
+     上半静态层切到新值、下半静态层隐藏，由下落的翻转片带来新值。
+     这样任何半区在同一时刻只绘制一次数字，不会重影 */
   .top > span{ visibility:hidden; }
   .card.flipping .top > span{
     animation:topDigitSwap calc(var(--flip-dur) * 2) linear forwards;
@@ -539,12 +541,9 @@
     50%,100%{ visibility:hidden; }
   }
 
-  /* 静止时翻转片只有数字；翻页时叠加一层轻薄的卡面，形成真实卡片翻转 */
+  /* 翻转片只承载数字，卡面始终由静态半片提供：
+     若翻页时再叠加一层半透明卡面，两层叠加会让底色突然变深，看起来像闪烁 */
   .top-flip::before, .bottom-flip::before{ opacity:0; transition:none; }
-  .card.flipping .top-flip::before,
-  .card.flipping .bottom-flip::before{
-    opacity:calc(var(--card-opacity) * var(--card-opacity));
-  }
   body.no-card-blur .half::before,
   body.no-card-blur .flip::before{
     -webkit-backdrop-filter:none;
@@ -582,19 +581,6 @@
   @keyframes flipBottom{
     0%{ transform:rotateX(90deg); }
     100%{ transform:rotateX(0deg); }
-  }
-
-  /* 翻页时下半区阴影 */
-  .shade{
-    position:absolute; left:0; bottom:0; width:100%; height:var(--card-half);
-    border-radius:3px 3px var(--card-radius) var(--card-radius);
-    background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.12));
-    opacity:0; z-index:2; pointer-events:none;
-  }
-  .card.flipping .shade{ animation:shadeFade var(--flip-dur) var(--flip-dur) ease-out; }
-  @keyframes shadeFade{
-    0%{ opacity:.9; }
-    100%{ opacity:0; }
   }
 
   /* 中缝 */
@@ -1336,7 +1322,6 @@
         '<div class="half bottom"><span>0</span></div>' +
         '<div class="flip top-flip"><span>0</span></div>' +
         '<div class="flip bottom-flip"><span>0</span></div>' +
-        '<div class="shade"></div>' +
       '</div>';
     clockEl.appendChild(unit);
 
