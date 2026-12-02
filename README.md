@@ -82,7 +82,7 @@ Requirements: JDK 17, Android SDK 35, Gradle 8.13 (wrapper included).
 ```
 
 Release output: `app/build/outputs/apk/release/app-release.apk`
-`applicationId` `com.flip.screensaver`, `versionName 1.0.3`, `versionCode 3`.
+`applicationId` `com.flip.screensaver`, `versionName 1.0.6`, `versionCode 6`.
 
 > Signing: the release keystore is **not** part of this repository. Copy
 > `keystore.properties.example` to `keystore.properties` and fill in the local keystore path and
@@ -123,6 +123,71 @@ Settings are stored as one JSON document in `shared_prefs/flipclock.xml` (`setti
 - Browser changes arrive over `POST /api/settings`; the native side persists the document and calls
   `webView.evaluateJavascript("window.applySettingsFromNative(...)")`
 - If the screensaver is not running, the change is still persisted and applied on next launch
+
+## Privacy Policy
+
+**Last updated: 2026-12-02**
+
+Flip Clock is a screensaver application. It is designed to work entirely on your own device and
+does not collect, transmit, or sell any personal data.
+
+### What the app stores
+
+All data stays in the app's private storage on the device (`shared_prefs/flipclock.xml`):
+
+| Data | Purpose | Where it goes |
+| --- | --- | --- |
+| Display settings (theme, colors, layout, effects, 12/24-hour, date format) | Restore your configuration | Device only |
+| Optional background image you upload | Render the clock wallpaper | Device only |
+| Nothing else | — | — |
+
+No account, name, email, location, contacts, device identifiers, or usage statistics are collected.
+The app contains no advertising, no analytics SDK and no third-party tracking.
+
+### Network access
+
+The app declares the `INTERNET` permission for one purpose only: to serve its own configuration
+page to a browser on the **same local network** (LAN) through the UltraBAR plugin service.
+
+- The built-in HTTP server is reachable only while the screensaver / plugin service is running and
+  only on the local network interface.
+- It serves the clock page, exposes the current settings and accepts settings or background image
+  uploads. No data is sent to the internet or to the developer.
+- Configuration writes are restricted to same-origin browser requests, or requests presenting the
+  `sessionToken` issued by the UltraBAR host.
+- When you use a browser page to configure the clock, the browser connects directly to the device;
+  no intermediary server is involved.
+
+### Permissions
+
+| Permission | Why it is needed |
+| --- | --- |
+| `INTERNET` | Serve the local configuration page over LAN |
+| `WAKE_LOCK` | Keep the screen on while the screensaver is displayed |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | Keep the plugin registration and local configuration server alive |
+
+The screensaver-related window flags (`showWhenLocked`, `turnScreenOn`) are used to display the
+clock over the lock screen; they do not read or modify any personal data.
+
+### Data retention and deletion
+
+Settings and background images remain on the device until you change or clear them. You can erase
+everything by clearing the app's storage in Android settings (*App info → Storage → Clear data*) or
+by uninstalling the app. No backup is kept anywhere else, so deletion is immediate and permanent.
+
+### Children's privacy
+
+The app does not collect any information from anyone, including children under 13.
+
+### Changes to this policy
+
+If this policy changes, the updated version will be committed to this repository with a new
+"Last updated" date.
+
+### Contact
+
+Questions about this policy can be raised through the repository's issue tracker:
+<https://github.com/yaobin-kid/UltraBARX-Flip-Clock/issues>
 
 ## Notes
 
